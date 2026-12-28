@@ -1,0 +1,16 @@
+node_modules/
+.env*
+__pycache__/
+# build output
+*.mp4
+*.png
+f/
+index.html
+/a.wav
+v2/a.wav
+v2/v44.wav
+v2/vp.wav
+v2/mix.wav
+ep1/vp.wav
+ep1/mix.wav
+ep1/scene.js

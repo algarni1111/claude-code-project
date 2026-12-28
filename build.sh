@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Usage: ./build.sh audio|toys|dabdoob|red
+# Needs: node + playwright (chromium), python3 + numpy, ffmpeg with rubberband
+set -euo pipefail
+cd "$(dirname "$0")"
+[ -d node_modules ] || npm ci --ignore-scripts
+P=$(python3 -c "print(2**(2.5/12))")   # raise the voice 2.5 semitones for the bear
+mp4(){ ffmpeg -loglevel error -y -framerate 30 -i "$1/f/%05d.jpg" -i "$2" -c:v libx264 -crf 18 -preset fast -pix_fmt yuv420p \
+  -vf "scale=out_color_matrix=bt709:out_range=tv" -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -af loudnorm=I=-15:TP=-1.5,aresample=48000 -c:a aac -b:a 192k -ac 2 -movflags +faststart -t "$4" "$3"; }
+pitch(){ ffmpeg -loglevel error -y -i "$1" -af "rubberband=pitch=$P:formant=shifted" -ar 44100 -ac 1 "$2"; }
+v2voice(){ ffmpeg -loglevel error -y -i v2/voice.wav -ac 1 -ar 44100 v2/v44.wav; pitch v2/v44.wav v2/vp.wav; rm v2/v44.wav; }
+v2audio(){ v2voice; python3 v2/audio.py; python3 v2/mix.py; node build2.js; }
+redaudio(){ v2voice; pitch ep1/voice.wav ep1/vp.wav; python3 ep1/gen.py; node ep1/b.js; }
+case "${1:-}" in
+  audio) python3 audio.py; node build.js; v2audio; redaudio;;
+  toys) python3 audio.py; node build.js; node render.js all; mp4 . a.wav toys-short-01.mp4 34;;
+  dabdoob) v2audio; node v2/render.js all; mp4 v2 v2/mix.wav dabdoob-01-voice.mp4 38.5;;
+  red) redaudio; node ep1/render.js all; mp4 ep1 ep1/mix.wav dabdoob-ep01-red.mp4 111;;
+  *) sed -n 2,3p "$0"; exit 1;;
+esac
