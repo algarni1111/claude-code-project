@@ -1,0 +1,4 @@
+const fs=require('fs');const F='node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-';
+const face=(s,w,r)=>`@font-face{font-family:B;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(F+s+'-'+w+'-normal.woff2','base64')});${r}}`;
+let css='';for(const w of[600,800]){css+=face('latin',w,'');css+=face('arabic',w,'unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;')}
+fs.writeFileSync('wide/index.html',`<!doctype html><meta charset=utf8><style>${css}body{margin:0;background:#000}svg{display:block}text{font-family:B;direction:rtl;text-anchor:middle}</style><svg id=s width=1920 height=1080 viewBox="0 0 1920 1080"></svg><svg width=0 height=0 style="position:absolute"><path id=road d="${'M200 1290 C200 1000 480 1270 540 1060 S250 860 480 760 S900 800 860 1010 S700 1200 860 1300'}"/></svg><script>${fs.readFileSync('wide/scene.js','utf8')}</script>`);
