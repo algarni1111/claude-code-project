@@ -1,0 +1,14 @@
+// Blue: a day at the beach. The sky is peach so that only the things we teach are blue.
+const COL='#2F7BFF',LBL='أزرق',GN='#7BDB8A';
+const waveW=(y,f,o,t,a=14)=>{let d=`M-20 1100`;for(let x=-20;x<=1940;x+=40)d+=`L${x} ${(y+sin(x/70+t*1.6+o)*a).toFixed(1)}`;return `<path d="${d}L1940 1100Z" fill="${f}"/>`};
+const boat=(x,y,t)=>g(x,y+sin(t*1.8)*10,1,sin(t*1.8)*3,`<path d="M-100 0H100Q80 62 40 62H-46Q-84 62-100 0Z" fill="${RD}"/><rect x="-6" y="-150" width="12" height="150" fill="#8A5A2B"/><path d="M12-146L92-22H12Z" fill="#fff"/><path d="M-12-120L-70-22H-12Z" fill="${YE}"/>`);
+const shell=(x,y,s,f)=>g(x,y,s,0,`<path d="M0 40L-50-6Q-44-44 0-46Q44-44 50-6Z" fill="${f}"/><path d="M0 34L-24-34M0 34V-40M0 34L24-34" stroke="#fff" stroke-width="6" opacity=".7"/>`);
+const BG=(t,w=0)=>`<rect width="1920" height="1080" fill="#FFE6CB"/>${cloud((200+t*10)%2300-180,150,.75)}${cloud((1500+t*8)%2300-180,110,.6)}${waveW(700,'#A9CDFF',0,t,7)}${waveW(726,'#7FB2FF',2,t,8)}<path d="M-20 1100V800Q480 740 960 790T1940 770V1100Z" fill="#FFD88F"/>${shell(120,1000,.8,'#FF9FB0')}${shell(1800,1010,.7,'#C9A2F2')}`;
+const seaScene=t=>`<rect width="1920" height="1080" fill="#FFE6CB"/>${cloud((300+t*10)%2300-180,330,.8)}${waveW(470,'#8DBBFF',0,t,20)}${boat(1560+t*22,440,t)}${waveW(530,COL,1.7,t,24)}${g(1240,690,2.3,0,face(t))}<path d="M-20 1100V560Q420 560 700 800T1300 1000T1940 990V1100Z" fill="#FFD88F"/>${shell(120,1000,.8,"#FF9FB0")}`;
+const OBJ=[seaScene,[whale,650,1.6],[bird,640,1.55],[train,640,1.5]];
+const QZ=[[[t=>apple(RD,t),t=>g(0,0,.85,0,bird(COL,t)),st],1,'وين الأزرق؟','أزرق!',COL],[[bl(COL),bl(YE),bl(RD)],0,'وين الأزرق؟','أزرق!',COL],[[t=>g(0,0,.62,0,whale(COL,t)),t=>apple(RD,t),t=>g(0,0,.85,0,banana(YE,t))],2,'وين الأصفر؟','أصفر!',YE]];
+const FRIENDS=[[bird,.62],[whale,.55],[train,.6],[whale,.5]];
+const act=t=>{const up=[3.5,7.3].reduce((m,s)=>Math.max(m,bk(p(t,s,.35))*(1-p(t,s+2.7,.3))),0),a=up>.12?105+45*up+sin(t*9)*8:25;return BG(t)+g(1380,L(-300,560,out(p(t,.5,1.2)))+sin(t*3)*26,1.35,sin(t*2)*6,bird(COL,t))+`<ellipse cx="640" cy="1000" rx="190" ry="26" fill="#E8BC6C"/>`+g(640,590-up*24,1.4,0,bear(t,a,-a))+sayW(t,3.4,1380,190,150,'#fff','ارفعوا يديكم!')};
+// whales surface one by one instead of lining up in a room
+const count=t=>{let o=`<rect width="1920" height="1080" fill="#FFE6CB"/>${cloud((300+t*10)%2300-180,130,.7)}${waveW(610,'#CFE3FF',0,t,16)}`;[500,1040,1580].forEach((x,i)=>{const s=[4.6,5.9,7.2][i];o+=g(x,L(1300,560+i%2*24,bk(p(t,.3+i*.35,.7)))+hop(t,s,80,.5)+hop(t,10.4+i*.15,60,.5),.98,sin(t*2+i)*4,whale(COL,t+i*.5))});o+=waveW(690,'#B5D3FF',2,t,18);[500,1040,1580].forEach((x,i)=>o+=g(x,830,bk(p(t,[4.6,5.9,7.2][i],.3)),0,T(0,50,170,'#fff',i+1)));return o+gold(t,10.2,1040,520,520)+g(170,880+hop(t,10.6,50,.6),1.05,0,bear(t,t>10.4?145:20,t>10.4?-145:-20))+waitW(t,2.2,2.2,1040,1000)+sayW(t,1,1040,150,160,'#fff','كم حوت؟',8.4)+sayW(t,8.7,1040,150,180,COL,'3 حيتان!')};
+const FIND='دوّر على الأزرق!',HIDE=null,COLOUR=null;

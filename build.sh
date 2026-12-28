@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: ./build.sh audio|toys|dabdoob|red|yellow|colors|blue|green
+# Usage: ./build.sh audio|toys|dabdoob|red|yellow|colors|blue|green|blue-wide|green-wide
 # Needs: node + playwright (chromium), python3 + numpy scipy soundfile pyworld, ffmpeg with rubberband
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -24,5 +24,6 @@ case "${1:-}" in
   colors) colorsaudio; node wide/render.js thumb; node wide/render.js all; mp4 wide wide/mix.wav dabdoob-colors-wide.mp4 219.5;;
   blue) series 3; node series/render.js 3 all; mp4 ep3 ep3/mix.wav dabdoob-ep03-blue.mp4 134;;
   green) series 4; node series/render.js 4 all; mp4 ep4 ep4/mix.wav dabdoob-ep04-green.mp4 134;;
+  blue-wide|green-wide) e=3; n=ep03-blue; [ $1 = green-wide ] && { e=4; n=ep04-green; }; yellowaudio; python3 song/make.py; pitch series/voice-blue-green.wav series/vp-blue-green.wav; python3 lesson/gen.py $e; node lesson/b.js $e; node lesson/render.js $e all; mkdir -p lesson/r$e; ln -sfn ../f$e lesson/r$e/f; mp4 lesson/r$e lesson/f$e.wav dabdoob-$n-wide.mp4 $(python3 -c "import wave;w=wave.open('lesson/f$e.wav');print(w.getnframes()/w.getframerate())");;
   *) sed -n 2,3p "$0"; exit 1;;
 esac

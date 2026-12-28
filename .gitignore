@@ -21,3 +21,7 @@ series/vp-*.wav
 series/check.wav
 song/song.wav
 song/vocal.wav
+lesson/f[0-9]*
+lesson/s[0-9]*.js
+lesson/*.html
+lesson/r[0-9]*
