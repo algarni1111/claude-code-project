@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: ./build.sh audio|toys|dabdoob|red|yellow|colors|blue|green
-# Needs: node + playwright (chromium), python3 + numpy, ffmpeg with rubberband
+# Needs: node + playwright (chromium), python3 + numpy scipy soundfile pyworld, ffmpeg with rubberband
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -d node_modules ] || npm ci --ignore-scripts
@@ -14,7 +14,7 @@ v2audio(){ v2voice; python3 v2/audio.py; python3 v2/mix.py; node build2.js; }
 redaudio(){ v2voice; pitch ep1/voice.wav ep1/vp.wav; python3 ep1/gen.py; node ep1/b.js; }
 yellowaudio(){ redaudio; pitch ep2/voice.wav ep2/vp.wav; python3 ep2/gen.py; node ep2/b.js; }
 colorsaudio(){ yellowaudio; python3 wide/gen.py; node wide/b.js; }
-series(){ yellowaudio; pitch series/voice-blue-green.wav series/vp-blue-green.wav; for e in "$@"; do python3 series/gen.py $e; node series/b.js $e; done; }
+series(){ yellowaudio; python3 song/make.py; pitch series/voice-blue-green.wav series/vp-blue-green.wav; for e in "$@"; do python3 series/gen.py $e; node series/b.js $e; done; }
 case "${1:-}" in
   audio) python3 audio.py; node build.js; v2audio; colorsaudio; series 3 4;;
   toys) python3 audio.py; node build.js; node render.js all; mp4 . a.wav toys-short-01.mp4 34;;
@@ -22,7 +22,7 @@ case "${1:-}" in
   red) redaudio; node ep1/render.js all; mp4 ep1 ep1/mix.wav dabdoob-ep01-red.mp4 111;;
   yellow) yellowaudio; node ep2/render.js all; mp4 ep2 ep2/mix.wav dabdoob-ep02-yellow.mp4 123;;
   colors) colorsaudio; node wide/render.js thumb; node wide/render.js all; mp4 wide wide/mix.wav dabdoob-colors-wide.mp4 219.5;;
-  blue) series 3; node series/render.js 3 all; mp4 ep3 ep3/mix.wav dabdoob-ep03-blue.mp4 132;;
-  green) series 4; node series/render.js 4 all; mp4 ep4 ep4/mix.wav dabdoob-ep04-green.mp4 132;;
+  blue) series 3; node series/render.js 3 all; mp4 ep3 ep3/mix.wav dabdoob-ep03-blue.mp4 134;;
+  green) series 4; node series/render.js 4 all; mp4 ep4 ep4/mix.wav dabdoob-ep04-green.mp4 134;;
   *) sed -n 2,3p "$0"; exit 1;;
 esac

@@ -19,3 +19,5 @@ wide/scene.js
 *.jpg
 series/vp-*.wav
 series/check.wav
+song/song.wav
+song/vocal.wav
