@@ -158,7 +158,7 @@ def pose(t):
     root.location.z=.45+hop;EY.location.x=.05*ez(t,.55,.2,.5)*(1-yay)+0;AR.scale=(1+.12*pt*(1-yay),)*3;root.scale=(1-br,1-br,1+br*1.5-.13*an)
     HD.rotation_euler=(-.02+.1*look+.16*an-.1*yay,.09*math.sin(t*2.2)+.1*look,.62*look-.25*yay)
     AL.rotation_euler=(.45*an,.05+1.85*yay+.2*math.sin(t*16)*yay,0);AR.rotation_euler=(-.35*pt*(1-yay),-1.15*pt*(1-yay)-1.85*yay-.2*math.sin(t*16)*yay,.25*pt*(1-yay))
-    m=max(.02,min(1.1,yay)*(.93+.09*math.sin(t*13)));OP.scale=TG.scale=(m,m,m);OP.hide_render=TG.hide_render=yay<.05;SM.hide_render=yay>=.05
+    m=max(.02,min(1.1,yay)*(.93+.09*math.sin(t*13)));OP.scale=TG.scale=(m,m,m);OP.hide_render=TG.hide_render=yay<.55;SM.hide_render=yay>=.55
     cam_o.location=(.12*t,-12.4+.12*t,2.7);cam_o.rotation_euler=(Vector((.0,0,1.95))-cam_o.location).to_track_quat('-Z','Y').to_euler()
 for k in list(S.objects):
     pass
