@@ -68,13 +68,23 @@ H(sph(dk,0,-1.11,2.24,.17,.09,.105))
 def smile(x,y,z,R,r,w):
     bpy.ops.mesh.primitive_torus_add(major_radius=R,minor_radius=r,location=(x,y,z),rotation=(math.pi/2,0,0),major_segments=48);o=bpy.context.object
     bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.bisect(plane_co=(0,0,z),plane_no=(0,0,1),clear_outer=True,use_fill=True);bpy.ops.object.mode_set(mode='OBJECT');return fin(o,dk)
-SM=H(smile(0,-1.115,2.07,.13,.024,0));OP=H(sph(mat('#6b1a22',.6),0,-1.08,2.0,.17,.07,.15));TG=H(sph(mat('#e8737a',.5),0,-1.125,1.93,.1,.035,.06))
+SM=H(smile(0,-1.115,2.07,.13,.024,0));OP=None
+def half(m,x,y,z,a,b,c):
+    o=sph(m,x,y,z,a,b,c);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.bisect(plane_co=(0,0,z),plane_no=(0,0,1),clear_outer=True,use_fill=True);bpy.ops.object.mode_set(mode='OBJECT');return o
+OP=H(half(mat('#5e1420',.6),0,-1.06,2.08,.235,.1,.25));TG=H(sph(mat('#ee7f86',.5),0,-1.125,1.9,.12,.045,.065))
 # cloth bag on a strap, woven band
 cream=mat('#fff1d6',.95,.4,80);band=mat('#b3322b',.95,.4,80)
-bg=att(fuse([sph(cream,.72,-.62,.72,.37,.19,.31),sph(cream,.7,-.62,1.02,.13,.1,.1),sph(cream,.58,-.64,1.12,.13,.05,.06,(0,.6,0)),sph(cream,.84,-.64,1.12,.13,.05,.06,(0,-.6,0))]),root)
-bpy.ops.mesh.primitive_torus_add(major_radius=.355,minor_radius=.028,location=(.72,-.62,.74));o=bpy.context.object;o.scale=(1,.6,1.6);fin(o,band);att(o,root)
-for i in range(7):
-    a=math.radians(200+i*23.3);d=att(sph(mat('#1c1012',.9),.72+math.cos(a)*.385,-.62+math.sin(a)*.24,.74,.028,.02,.028),root)
+def pouch(m,x,y,z,a,b,c,w):
+    bpy.ops.mesh.primitive_cube_add(location=(x,y,z));o=bpy.context.object;o.scale=(a,b,c);bpy.ops.object.transform_apply(location=False,scale=True)
+    q=o.modifiers.new('s','SUBSURF');q.levels=q.render_levels=5
+    if w:
+        tx=bpy.data.textures.new('w','CLOUDS');tx.noise_scale=.17;d=o.modifiers.new('d','DISPLACE');d.texture=tx;d.strength=w;d.mid_level=.5
+    return fin(o,m)
+att(pouch(cream,.72,-.64,.76,.44,.23,.4,.07),root)
+fl=att(pouch(cream,.72,-.72,.93,.42,.2,.2,.05),root)
+att(pouch(band,.72,-.735,.8,.43,.2,.055,0),root)
+for i in range(5):
+    d=att(pouch(mat('#fff1d6',.9),.72+(i-2)*.105,-.862+abs(i-2)*.012,.8,.034,.012,.034,0),root);d.rotation_euler=(0,math.pi/4,0)
 st=[]
 cu=bpy.data.curves.new('st','CURVE');cu.dimensions='3D';cu.bevel_depth=.045;sp=cu.splines.new('BEZIER');P3=[(-.52,-.3,1.62),(-.15,-.74,1.36),(.35,-.84,1.02),(.62,-.7,.98)];sp.bezier_points.add(3)
 for q,pt in zip(sp.bezier_points,P3):q.co=pt;q.handle_left_type=q.handle_right_type='AUTO'
@@ -142,13 +152,13 @@ ap['z']=.89;kids=[o for o in S.objects if o.parent is None and o.type=='MESH' an
 AP=bpy.data.objects.new('AP',None);S.collection.objects.link(AP);AP.location=(1.75,-.5,0)
 for o in kids+[ap]:o.parent=AP;o.location=Vector(o.location)-Vector((1.75,-.5,0))
 def pose(t):
-    look=ez(t,.75,.45);pt=ez(t,1.2,.45);yay=ez(t,2.7,.35);u=E((t-.35)/.6);v=E((t-.95)/.35)
+    look=ez(t,.75,.45);pt=ez(t,1.2,.45);yay=ez(t,2.75,.42);an=max(0,math.sin(E((t-2.35)/.45)*math.pi));u=E((t-.35)/.6);v=E((t-.95)/.35)
     AP.location=(5.2-3.45*u,-.5,math.sin(u*math.pi)*1.5+math.sin(v*math.pi)*.3);q=.16*math.exp(-((t-.95)/.06)**2)+.08*math.exp(-((t-1.3)/.06)**2);AP.scale=(1+q,1+q,1-q*1.3);AP.rotation_euler=(0,(1-u)*2,0)
-    hop=abs(math.sin((t-2.7)*7))*.32*yay if t>2.7 else 0;br=math.sin(t*3.5)*.012
-    root.location.z=.45+hop;EY.location.x=.05*ez(t,.55,.2,.5)*(1-yay)+0;AR.scale=(1+.12*pt*(1-yay),)*3;root.scale=(1-br,1-br,1+br*1.5-.05*(hop<.05)*(t>2.75))
-    HD.rotation_euler=(-.02+.1*look-.1*yay,.09*math.sin(t*2.2)+.1*look,.62*look-.25*yay)
-    AL.rotation_euler=(0,.05+1.85*yay+.2*math.sin(t*16)*yay,0);AR.rotation_euler=(-.35*pt*(1-yay),-1.15*pt*(1-yay)-1.85*yay-.2*math.sin(t*16)*yay,.25*pt*(1-yay))
-    m=max(.02,yay*(.8+.25*math.sin(t*13)));OP.scale=TG.scale=(m,m,m);OP.hide_render=TG.hide_render=yay<.05;SM.hide_render=yay>=.05
+    hop=abs(math.sin((t-2.75)*6.5))*.32*yay if t>2.75 else 0;br=math.sin(t*3.5)*.012
+    root.location.z=.45+hop;EY.location.x=.05*ez(t,.55,.2,.5)*(1-yay)+0;AR.scale=(1+.12*pt*(1-yay),)*3;root.scale=(1-br,1-br,1+br*1.5-.13*an)
+    HD.rotation_euler=(-.02+.1*look+.16*an-.1*yay,.09*math.sin(t*2.2)+.1*look,.62*look-.25*yay)
+    AL.rotation_euler=(.45*an,.05+1.85*yay+.2*math.sin(t*16)*yay,0);AR.rotation_euler=(-.35*pt*(1-yay),-1.15*pt*(1-yay)-1.85*yay-.2*math.sin(t*16)*yay,.25*pt*(1-yay))
+    m=max(.02,min(1.1,yay)*(.93+.09*math.sin(t*13)));OP.scale=TG.scale=(m,m,m);OP.hide_render=TG.hide_render=yay<.05;SM.hide_render=yay>=.05
     cam_o.location=(.12*t,-12.4+.12*t,2.7);cam_o.rotation_euler=(Vector((.0,0,1.95))-cam_o.location).to_track_quat('-Z','Y').to_euler()
 for k in list(S.objects):
     pass

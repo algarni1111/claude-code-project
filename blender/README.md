@@ -4,12 +4,12 @@
 
 ```bash
 uv venv -p 3.13 v && uv pip install -p v/bin/python bpy==5.3.1
-v/bin/python blender/bear.py OUT 14 50 1.9,3.0          # صور ثابتة: OUT_1.9.png ...
-mkdir -p OUTDIR && v/bin/python blender/bear.py OUTDIR 14 50 anim 0 48 1   # 48 إطار على 12 إطار بالثانية
+v/bin/python blender/bear.py OUT 48 50 1.9,3.0          # صور ثابتة: OUT_1.9.png ...
+mkdir -p OUTDIR && v/bin/python blender/bear.py OUTDIR 48 50 anim 0 48 1   # 48 إطار على 12 إطار بالثانية
 ```
 
 الأرقام بالترتيب: العينات، ثم نسبة الدقة من 1920×1080. لتقسيم الشغل على 4 عمليات: `anim 0 48 4` و`anim 1 48 4` وهكذا.
 
-القياس بنسبة 50 وأربع عمليات: حوالي 17 ثانية للإطار. الدقة الكاملة ما انقاست.
+القياس بنسبة 50 و14 عينة وأربع عمليات: حوالي 17 ثانية للإطار، والفرو يرجف. 48 عينة وفوق أنعم وأبطأ. الدقة الكاملة ما انقاست.
 
 ألوان الدروس تعتمد على `Khronos PBR Neutral`. لا ترجع إلى `AgX`، لأنه يقلب الأحمر وردي.
